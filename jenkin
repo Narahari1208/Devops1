@@ -3,17 +3,17 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo "1"
+                echo "1222"
             }
         }
         stage('Test') {
             steps {
-                echo "2"
+                echo "23333"
             }
         }
         stage('Deploy') {
             steps {
-                echo "3"
+                echo "34444"
             }
         }
     }
