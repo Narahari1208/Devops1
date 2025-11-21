@@ -1,20 +1,17 @@
-pipeline {
-    agent any
-    stages {
-        stage('Build') {
-            steps {
-                echo "1222"
-            }
-        }
-        stage('Test') {
-            steps {
-                echo "23333"
-            }
-        }
-        stage('Deploy') {
-            steps {
-                echo "34444"
-            }
-        }
+node {
+    stage('Checkout') {
+        git url: 'https://github.com/Narahari1208/Caluclator.git'
+    }
+
+    stage('Build') {
+        sh 'mvn clean package'
+    }
+
+    stage('Test') {
+        sh 'mvn test'
+    }
+
+    stage('Deploy') {
+        sh './deploy.sh'
     }
 }
